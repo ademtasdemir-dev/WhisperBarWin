@@ -1,0 +1,53 @@
+name: Build & Release Windows Installer
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Repository auschecken
+        uses: actions/checkout@v4
+
+      - name: .NET 10 SDK einrichten
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Tests ausführen
+        run: dotnet test tests/WhisperBarWin.Tests/WhisperBarWin.Tests.csproj -c Release
+
+      - name: Self-Contained win-x64 veröffentlichen
+        run: |
+          dotnet publish src/WhisperBarWin/WhisperBarWin.csproj `
+            -c Release -r win-x64 --self-contained true `
+            -p:DebugType=none -p:DebugSymbols=false `
+            -o publish/win-x64
+
+      - name: Inno Setup 6 installieren
+        run: choco install innosetup --yes
+
+      - name: Windows-Installer (Setup.exe) kompilieren
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          & $iscc installer/WhisperBarWin.iss
+
+      - name: Build-Artefakt hochladen
+        uses: actions/upload-artifact@v4
+        with:
+          name: WhisperBarWin-Installer-win-x64
+          path: installer/Output/WhisperBarWin-Setup-*.exe
+
+      - name: GitHub Release erstellen (bei v*-Tag)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: installer/Output/WhisperBarWin-Setup-*.exe
+          generate_release_notes: true
