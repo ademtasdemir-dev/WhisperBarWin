@@ -1,0 +1,79 @@
+<Window x:Class="WhisperBarWin.UI.PreviewConfirmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="WhisperBarWin – Vorschau vor dem Einfügen"
+        Width="520"
+        Height="230"
+        WindowStartupLocation="CenterScreen"
+        Topmost="True"
+        ResizeMode="CanResizeWithGrip"
+        Background="#0F172A"
+        Foreground="#F8FAFC"
+        KeyDown="Window_KeyDown">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Margin="0,0,0,10">
+            <TextBlock Text="Erkannter Text (bearbeitbar)"
+                       FontWeight="SemiBold"
+                       FontSize="14"
+                       Foreground="#F8FAFC"/>
+            <Border x:Name="LanguageBadge"
+                    DockPanel.Dock="Right"
+                    HorizontalAlignment="Right"
+                    Background="#1E293B"
+                    BorderBrush="#38BDF8"
+                    BorderThickness="1"
+                    CornerRadius="10"
+                    Padding="8,2">
+                <TextBlock x:Name="LanguageText"
+                           Text="AUTO"
+                           FontSize="11"
+                           FontWeight="Bold"
+                           Foreground="#38BDF8"/>
+            </Border>
+        </DockPanel>
+
+        <TextBox x:Name="TranscriptBox"
+                 Grid.Row="1"
+                 AcceptsReturn="True"
+                 TextWrapping="Wrap"
+                 VerticalScrollBarVisibility="Auto"
+                 Background="#1E293B"
+                 Foreground="#F8FAFC"
+                 CaretBrush="#38BDF8"
+                 BorderBrush="#334155"
+                 BorderThickness="1"
+                 Padding="10"
+                 FontSize="14"/>
+
+        <DockPanel Grid.Row="2" Margin="0,12,0,0">
+            <TextBlock Text="Strg+Eingabe = Einfügen · Esc = Verwerfen"
+                       Foreground="#94A3B8"
+                       FontSize="11.5"
+                       VerticalAlignment="Center"/>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" DockPanel.Dock="Right">
+                <Button Content="Verwerfen"
+                        Click="CancelButton_Click"
+                        Padding="14,6"
+                        Margin="0,0,8,0"
+                        Background="#334155"
+                        Foreground="#F8FAFC"
+                        BorderThickness="0"
+                        Cursor="Hand"/>
+                <Button Content="Am Cursor einfügen"
+                        Click="InsertButton_Click"
+                        Padding="16,6"
+                        Background="#0EA5E9"
+                        Foreground="#FFFFFF"
+                        FontWeight="SemiBold"
+                        BorderThickness="0"
+                        Cursor="Hand"/>
+            </StackPanel>
+        </DockPanel>
+    </Grid>
+</Window>
