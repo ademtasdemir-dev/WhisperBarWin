@@ -1,14 +1,14 @@
 ﻿param(
-    [string]$Version = "1.0.0",
+    [string]$Version = "1.1.0",
     [switch]$SkipTests
 )
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
-$ProjectFile = Join-Path $RepoRoot "src\WhisperBarWin\WhisperBarWin.csproj"
-$TestProject = Join-Path $RepoRoot "tests\WhisperBarWin.Tests\WhisperBarWin.Tests.csproj"
+$ProjectFile = Join-Path $RepoRoot "src\Sohbet\Sohbet.csproj"
+$TestProject = Join-Path $RepoRoot "tests\Sohbet.Tests\Sohbet.Tests.csproj"
 $PublishDir = Join-Path $RepoRoot "publish\win-x64"
-$IssFile = Join-Path $RepoRoot "installer\WhisperBarWin.iss"
+$IssFile = Join-Path $RepoRoot "installer\Sohbet.iss"
 
 Write-Host "==> 1/4 Bereinige vorherige Publish-Dateien..." -ForegroundColor Cyan
 if (Test-Path $PublishDir) {
@@ -52,7 +52,7 @@ if (-not $IsccPath) {
 & $IsccPath "/DMyAppVersion=$Version" $IssFile
 if ($LASTEXITCODE -ne 0) { throw "Inno Setup Kompilierung fehlgeschlagen." }
 
-$OutputExe = Join-Path $RepoRoot "installer\Output\WhisperBarWin-Setup-$Version.exe"
+$OutputExe = Join-Path $RepoRoot "installer\Output\Sohbet-Setup-$Version.exe"
 Write-Host ""
 Write-Host "FERTIG! Windows-Installer erstellt:" -ForegroundColor Green
 Write-Host "  $OutputExe" -ForegroundColor Yellow

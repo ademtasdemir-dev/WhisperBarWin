@@ -11,8 +11,8 @@ installer/Output/
 *.onnx
 *.pt
 *.pth
-models/
-Models/
+/models/
+/Models/
 
 # Installers & compiled binaries
 *.exe

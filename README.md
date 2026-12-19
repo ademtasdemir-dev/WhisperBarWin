@@ -1,6 +1,10 @@
-# WhisperBarWin – Lokales Offline-Diktat für Windows 11
+<p align="center">
+  <img src="src/Sohbet/Assets/sohbet-banner.png" alt="Sohbet" width="420">
+</p>
 
-**WhisperBarWin** ist eine schlanke, kostenlose, vollständig offline nutzbare Windows-11-Desktop-Anwendung für schnelles Sprache-zu-Text-Diktieren – inspiriert vom Grundprinzip von Kevin Chromiks *Whisper Bar*.
+# Sohbet – Lokales Offline-Diktat für Windows 11
+
+**Sohbet** ist eine schlanke, kostenlose, vollständig offline nutzbare Windows-11-Desktop-Anwendung für schnelles Sprache-zu-Text-Diktieren – inspiriert vom Grundprinzip von Kevin Chromiks *Whisper Bar*.
 
 **Grundprinzip:** Globale Tastenkombination drücken → sprechen (Deutsch, Türkisch oder Englisch) → der erkannte Text wird lokal transkribiert und automatisch an der aktuellen Cursorposition in **Outlook, Word, Discord, WhatsApp, Browser, VS Code** oder jede andere Windows-App eingefügt.
 
@@ -21,14 +25,14 @@
 
 ## Installation (Windows 11)
 
-1. Starte die Installationsdatei **`WhisperBarWin-Setup-1.0.0.exe`** (aus `installer\Output\` oder dem GitHub-Release).
+1. Starte die Installationsdatei **`Sohbet-Setup-1.1.0.exe`** (aus `installer\Output\` oder dem GitHub-Release).
 2. Folge dem deutschen Installationsassistenten (optional: Desktop-Symbol und Windows-Autostart auswählen).
-3. Starte **WhisperBarWin** über das Startmenü (es erscheint zusätzlich ein Mikrofon-Symbol im Windows-Infobereich rechts unten).
+3. Starte **Sohbet** über das Startmenü (es erscheint zusätzlich ein Mikrofon-Symbol im Windows-Infobereich rechts unten).
 4. **Einmalige Modell-Einrichtung:** Beim ersten Start öffnet sich der Tab **„Sprache & Modelle“**.
    - Empfehlung für Deutsch, Türkisch & Englisch (besonders mit RTX 4080): **`Large v3 Turbo (Q5 – Empfohlen)`** (~574 MB) oder **`Large v3 Turbo (FP16)`** (~1,62 GB).
    - Empfehlung für reine CPU-Systeme: **`Small`** (~466 MB) oder **`Base`** (~142 MB).
    - Klicke auf **„Herunterladen“** (oder importiere offline eine bereits vorhandene `.bin`-Datei über **„.bin importieren (Offline)“**).
-5. Nach Abschluss dieses einmaligen Schritts arbeitet WhisperBarWin **dauerhaft und vollständig ohne Internetverbindung**.
+5. Nach Abschluss dieses einmaligen Schritts arbeitet Sohbet **dauerhaft und vollständig ohne Internetverbindung**.
 
 ---
 
@@ -68,10 +72,10 @@
 | Problem | Lösung |
 | :--- | :--- |
 | **Kein Text erscheint nach dem Diktieren** | Prüfe im Tab *Aufnahme & Hotkey* mit **„Mikrofon testen“**, ob ein Pegel ausschlägt. Prüfe außerdem in Windows unter *Einstellungen → Datenschutz & Sicherheit → Mikrofon*, ob Desktop-Apps Mikrofonzugriff haben. |
-| **Text wird in einer bestimmten App nicht eingefügt** | Erhöhe unter *Einfügen & System* die Wiederherstellungs-Verzögerung auf `300–400 ms` oder schalte testweise auf **„Direkte Unicode-Tastatureingabe“** um. Falls die Ziel-App als Administrator läuft (z. B. bestimmte Spiele/Tools), starte WhisperBarWin bei Bedarf ebenfalls mit erhöhten Rechten (Windows UIPI). |
+| **Text wird in einer bestimmten App nicht eingefügt** | Erhöhe unter *Einfügen & System* die Wiederherstellungs-Verzögerung auf `300–400 ms` oder schalte testweise auf **„Direkte Unicode-Tastatureingabe“** um. Falls die Ziel-App als Administrator läuft (z. B. bestimmte Spiele/Tools), starte Sohbet bei Bedarf ebenfalls mit erhöhten Rechten (Windows UIPI). |
 | **Sprache wird bei sehr kurzen Wörtern verwechselt** | Nutze mindestens das Modell **`Large v3 Turbo (Q5)`** statt `tiny`/`base` oder stelle bei längeren einsprachigen Texten vorübergehend die feste Sprache ein. |
 | **Zwischenablage wird nicht wiederhergestellt** | Prüfe, ob die Option *„Vorherigen Inhalt der Zwischenablage wiederherstellen“* aktiv ist. Manche Zwischenablage-Manager sperren die Zwischenablage kurzzeitig – eine Verzögerung von `250 ms` hilft hier zuverlässig. |
-| **Offline-Einrichtung auf einem PC ohne Internet** | Lade eine beliebige `ggml-*.bin`-Datei aus `ggerganov/whisper.cpp` auf einem anderen Gerät herunter und importiere sie in *Sprache & Modelle → „.bin importieren (Offline)“* (oder kopiere sie direkt nach `%LocalAppData%\WhisperBarWin\Models\`). |
+| **Offline-Einrichtung auf einem PC ohne Internet** | Lade eine beliebige `ggml-*.bin`-Datei aus `ggerganov/whisper.cpp` auf einem anderen Gerät herunter und importiere sie in *Sprache & Modelle → „.bin importieren (Offline)“* (oder kopiere sie direkt nach `%LocalAppData%\Sohbet\Models\`). |
 
 ---
 
@@ -84,41 +88,53 @@ Voraussetzungen für Entwickler:
 
 ```powershell
 # Tests ausführen
-dotnet test tests\WhisperBarWin.Tests\WhisperBarWin.Tests.csproj -c Release
+dotnet test tests\Sohbet.Tests\Sohbet.Tests.csproj -c Release
 
 # Komplette App inkl. Tests + Self-Contained Build + Windows-Installer bauen
-powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1 -Version "1.0.0"
+powershell -ExecutionPolicy Bypass -File installer\build-installer.ps1 -Version "1.1.0"
 ```
 
 Der fertige Windows-Installer liegt anschließend unter:
-`installer\Output\WhisperBarWin-Setup-1.0.0.exe`
+`installer\Output\Sohbet-Setup-1.1.0.exe`
+
+---
+
+## Umbenennung: WhisperBarWin → Sohbet (ab v1.1.0)
+
+Bis Version 1.0.0 hieß die App **WhisperBarWin**. Ab v1.1.0 heißt sie **Sohbet** (Programmdatei `Sohbet.exe`).
+
+- Der Sohbet-Installer erkennt eine vorhandene WhisperBarWin-Installation und bietet an, sie zu entfernen.
+- Beim ersten Start übernimmt Sohbet automatisch Einstellungen und bereits heruntergeladene Sprachmodelle aus `%LocalAppData%\WhisperBarWin\` nach `%LocalAppData%\Sohbet\` – nichts muss neu heruntergeladen werden.
+- Ein alter Autostart-Eintrag „WhisperBarWin“ wird beim Speichern der Einstellungen entfernt.
 
 ---
 
 ## Projektstruktur
 
 ```text
-WhisperBarWin/
-├── src/WhisperBarWin/                 # WPF-App (.NET 10, win-x64)
+Sohbet/
+├── src/Sohbet/                        # WPF-App (.NET 10, win-x64)
 │   ├── App.xaml(.cs)                  # Start, Single-Instance-Mutex, Tray-Start (--minimized)
+│   ├── Models/                        # AppSettings (Einstellungen) und Whisper-Modellkatalog
 │   ├── Services/
 │   │   ├── AudioRecorderService.cs    # Mikrofonaufnahme (NAudio, 16 kHz Mono PCM, RMS-Pegel)
 │   │   ├── DictationCoordinator.cs    # Ablaufsteuerung: Aufnahme → Transkription → Einfügen
 │   │   ├── GlobalHotkeyService.cs     # Globaler Low-Level-Tastatur-Hook (Push-to-Talk / Toggle / ESC)
 │   │   ├── ModelManagerService.cs     # Download/Import/Löschen der GGML-Modelle (HuggingFace)
-│   │   ├── SettingsService.cs         # settings.json in %LocalAppData%\WhisperBarWin, Autostart
+│   │   ├── SettingsService.cs         # settings.json in %LocalAppData%\Sohbet, Autostart
 │   │   ├── SoundFeedbackService.cs    # Start-/Stopp-/Abbruch-Töne
 │   │   ├── TextInjectorService.cs     # Einfügen per Zwischenablage + Strg+V oder Unicode-SendInput
 │   │   ├── TranscriptPostProcessor.cs # Entfernt Whisper-Artefakte wie [BLANK_AUDIO], (Musik) …
 │   │   └── WhisperTranscriptionService.cs # whisper.cpp (Vulkan-GPU / CPU), Auto-Entladen
+│   ├── Assets/                        # App-Icon (app.ico), Logo-PNG und Logo-Banner
 │   └── UI/                            # Hauptfenster, Aufnahme-Overlay, Vorschaudialog, Tray-Icon
-├── tests/WhisperBarWin.Tests/         # xUnit-Tests (Kernlogik + optionale Live-Whisper-Tests)
+├── tests/Sohbet.Tests/                # xUnit-Tests (Kernlogik + optionale Live-Whisper-Tests)
 ├── installer/                         # Inno-Setup-6-Skript + Build-Skript für die Setup-EXE
 ├── docs/                              # Analyse- und Architekturdokument
 └── .github/workflows/                 # CI: Build, Tests und Release
 ```
 
-Laufzeitdaten (Einstellungen und heruntergeladene Modelle) liegen ausschließlich lokal unter `%LocalAppData%\WhisperBarWin\` und werden nicht versioniert.
+Laufzeitdaten (Einstellungen und heruntergeladene Modelle) liegen ausschließlich lokal unter `%LocalAppData%\Sohbet\` und werden nicht versioniert.
 
 ---
 

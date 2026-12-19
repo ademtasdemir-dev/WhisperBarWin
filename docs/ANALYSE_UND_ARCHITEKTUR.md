@@ -1,4 +1,4 @@
-# Phase 1 & 2: Bestandsaufnahme & Architekturentscheidung (WhisperBarWin)
+# Phase 1 & 2: Bestandsaufnahme & Architekturentscheidung (Sohbet)
 
 ## 1. Analyse des Ausgangspunkts (Video & Repository-Prüfung)
 
@@ -15,7 +15,7 @@ Aus dem vorgegebenen Video-Ausschnitt (00:00:00–00:02:36) sind folgende Fakten
 - Eine gezielte Web- und GitHub-Recherche nach **Kevin Chromiks WhisperBar** ergab:
   - **Öffentlich verifizierbarer Fakt:** WhisperBar (`whisperbar.pro`) ist eine kommerzielle, geschlossene macOS-Anwendung (Menüleisten-App mit lokalen Whisper-Modellen und macOS Accessibility API für Texteingabe).
   - **Öffentliches GitHub-Profil (`github.com/kchromik`):** Enthält kleinere öffentliche Projekte (z. B. `phomemo-t02-flutter`), jedoch **kein öffentliches Repository für WhisperBar**.
-- **Konsequenz:** Es wurden **keine** internen Details eines unzugänglichen Repositories erfunden. Alle technischen Entscheidungen für **WhisperBarWin** basieren auf einer eigenständigen, sauber neu entwickelten Windows-11-Architektur unter Einhaltung aller Open-Source-Lizenzen (MIT / Apache 2.0).
+- **Konsequenz:** Es wurden **keine** internen Details eines unzugänglichen Repositories erfunden. Alle technischen Entscheidungen für **Sohbet** basieren auf einer eigenständigen, sauber neu entwickelten Windows-11-Architektur unter Einhaltung aller Open-Source-Lizenzen (MIT / Apache 2.0).
 
 ---
 

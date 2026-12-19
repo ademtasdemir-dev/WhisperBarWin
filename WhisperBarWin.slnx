@@ -1,8 +1,0 @@
-<Solution>
-  <Folder Name="/src/">
-    <Project Path="src/WhisperBarWin/WhisperBarWin.csproj" />
-  </Folder>
-  <Folder Name="/tests/">
-    <Project Path="tests/WhisperBarWin.Tests/WhisperBarWin.Tests.csproj" />
-  </Folder>
-</Solution>
