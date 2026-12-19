@@ -95,6 +95,33 @@ Der fertige Windows-Installer liegt anschließend unter:
 
 ---
 
+## Projektstruktur
+
+```text
+WhisperBarWin/
+├── src/WhisperBarWin/                 # WPF-App (.NET 10, win-x64)
+│   ├── App.xaml(.cs)                  # Start, Single-Instance-Mutex, Tray-Start (--minimized)
+│   ├── Services/
+│   │   ├── AudioRecorderService.cs    # Mikrofonaufnahme (NAudio, 16 kHz Mono PCM, RMS-Pegel)
+│   │   ├── DictationCoordinator.cs    # Ablaufsteuerung: Aufnahme → Transkription → Einfügen
+│   │   ├── GlobalHotkeyService.cs     # Globaler Low-Level-Tastatur-Hook (Push-to-Talk / Toggle / ESC)
+│   │   ├── ModelManagerService.cs     # Download/Import/Löschen der GGML-Modelle (HuggingFace)
+│   │   ├── SettingsService.cs         # settings.json in %LocalAppData%\WhisperBarWin, Autostart
+│   │   ├── SoundFeedbackService.cs    # Start-/Stopp-/Abbruch-Töne
+│   │   ├── TextInjectorService.cs     # Einfügen per Zwischenablage + Strg+V oder Unicode-SendInput
+│   │   ├── TranscriptPostProcessor.cs # Entfernt Whisper-Artefakte wie [BLANK_AUDIO], (Musik) …
+│   │   └── WhisperTranscriptionService.cs # whisper.cpp (Vulkan-GPU / CPU), Auto-Entladen
+│   └── UI/                            # Hauptfenster, Aufnahme-Overlay, Vorschaudialog, Tray-Icon
+├── tests/WhisperBarWin.Tests/         # xUnit-Tests (Kernlogik + optionale Live-Whisper-Tests)
+├── installer/                         # Inno-Setup-6-Skript + Build-Skript für die Setup-EXE
+├── docs/                              # Analyse- und Architekturdokument
+└── .github/workflows/                 # CI: Build, Tests und Release
+```
+
+Laufzeitdaten (Einstellungen und heruntergeladene Modelle) liegen ausschließlich lokal unter `%LocalAppData%\WhisperBarWin\` und werden nicht versioniert.
+
+---
+
 ## Architektur & Hintergrund
 
 Die vollständige Phase-1- und Phase-2-Analyse (inkl. ehrlicher Prüfung des Whisper-Bar-Konzepts, Engine-Vergleich und Architekturentscheidung) findest du in [docs/ANALYSE_UND_ARCHITEKTUR.md](docs/ANALYSE_UND_ARCHITEKTUR.md).

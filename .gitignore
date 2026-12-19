@@ -37,6 +37,11 @@ settings.json
 .env
 .env.*
 
+# Archive & Backups (z. B. .git.zip)
+*.zip
+*.7z
+*.rar
+
 # OS files
 Thumbs.db
 Desktop.ini
